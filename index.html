@@ -598,7 +598,7 @@ function renderBackup(){
 function doImport(txt){
   let d;try{d=JSON.parse(txt)}catch(e){toast("That isn't valid backup text");return}
   const list=Array.isArray(d)?d:d&&d.sessions;
-  if(!Array.isArray(list)){toast("No sessions found in that file");return}
+  if(!Array.isArray(list)||!list.length){toast("That backup has no workouts in it. Copy it from the claude.ai version, or use the backup file.");return}
   let c=0;list.forEach(s=>{if(!s||!s.id||!s.date||!Array.isArray(s.ex))return;
     const ex=s.ex.filter(e=>e&&e.name&&Array.isArray(e.sets)).map(e=>({name:String(e.name),...(e.kind==="heavy"||e.kind==="volume"?{kind:e.kind}:{}),sets:e.sets.map(x=>({w:+x.w||0,r:+x.r||0}))}));
     const ns={id:String(s.id),date:String(s.date).slice(0,10),ex};if(s.est)ns.est=true;if(typeof s.w==="string"&&s.w.length<8)ns.w=s.w;touch(ns);c++});
